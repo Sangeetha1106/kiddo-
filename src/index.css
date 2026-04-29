@@ -1,0 +1,197 @@
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Quicksand:wght@300..700&display=swap');
+
+@theme {
+  --color-primary: #6366f1;
+  --color-secondary: #22c55e;
+  --color-accent: #0ea5e9;
+  --color-highlight: #f59e0b;
+  --color-bg-light: #f8fafc;
+  
+  --color-kiddo-indigo: var(--color-primary);
+  --color-kiddo-green: var(--color-secondary);
+  --color-kiddo-sky: var(--color-accent);
+  --color-kiddo-amber: var(--color-highlight);
+  --color-kiddo-slate: #334155;
+  --color-kiddo-card: #ffffff;
+  
+  --color-bg-main: var(--color-bg-light);
+  --color-bg-card: var(--color-kiddo-card);
+  --color-text-main: #1e293b;
+  --color-text-muted: #64748b;
+
+  --font-kids: "Quicksand", sans-serif;
+  --font-modern: "Outfit", sans-serif;
+
+  --radius-4xl: 1rem;
+  --radius-5xl: 1.5rem;
+
+  --animate-bounce-slow: bounce 3s infinite;
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-glow: glow 4s ease-in-out infinite alternate;
+  --animate-gradient-shift: gradient-shift 15s ease infinite;
+  --animate-spin-slow: spin 8s linear infinite;
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-20px); }
+  }
+  @keyframes glow {
+    0% { opacity: 0.1; filter: blur(10px); }
+    100% { opacity: 0.2; filter: blur(20px); }
+  }
+  @keyframes gradient-shift {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+  }
+  @keyframes shine {
+    from { transform: translateX(-100%) skewX(-15deg); }
+    to { transform: translateX(200%) skewX(-15deg); }
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 70px;
+    background-color: var(--color-bg-main);
+  }
+  body {
+    font-family: var(--font-modern);
+    background: linear-gradient(135deg, #f8fafc, #eef2ff, #e0f2fe);
+    background-attachment: fixed;
+    color: var(--color-text-main);
+    scroll-snap-type: y mandatory;
+    overflow-x: hidden;
+    @apply antialiased;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-kids);
+    @apply font-bold tracking-tight;
+  }
+  section {
+    min-height: 100vh;
+    height: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 100px 0;
+    scroll-snap-align: start;
+    position: relative;
+    overflow: hidden;
+    background: transparent;
+  }
+}
+
+@layer components {
+  .glass-nav {
+    @apply sticky top-0 z-50 transition-all duration-500;
+    @apply bg-white/70 backdrop-blur-xl border-b border-white/20 shadow-[0_4px_30px_rgba(0,0,0,0.03)];
+  }
+
+  .glass-panel {
+    @apply bg-white/80 backdrop-blur-md border border-white/40 shadow-xl;
+  }
+  
+  .glass-card {
+    @apply relative bg-white border border-white/60 rounded-3xl shadow-[0_10px_40px_rgba(0,0,0,0.04)] transition-all duration-300 overflow-hidden;
+    @apply hover:-translate-y-2 hover:scale-[1.03] hover:shadow-[0_20px_50px_rgba(99,102,241,0.08)] hover:border-primary/20 hover:bg-slate-50;
+  }
+
+  .glass-card::before {
+    content: "";
+    @apply absolute inset-0 bg-gradient-to-tr from-primary/5 via-accent/5 to-transparent opacity-0 transition-opacity duration-500;
+  }
+
+  .glass-card:hover::before {
+    @apply opacity-100;
+  }
+
+  .glass-card::after {
+    content: "";
+    @apply absolute top-0 -left-[100%] w-1/2 h-full bg-gradient-to-r from-transparent via-white/40 to-transparent skew-x-[-15deg] pointer-events-none;
+  }
+
+  .glass-card:hover::after {
+    animation: shine 0.8s ease-in-out;
+  }
+
+  .card-glow {
+    @apply absolute -inset-[1px] bg-gradient-to-r from-primary via-accent to-secondary rounded-[inherit] opacity-0 transition-opacity duration-500 -z-10 blur-[2px];
+  }
+
+  .glass-card:hover .card-glow {
+    @apply opacity-100;
+  }
+  
+  .btn-primary {
+    @apply relative overflow-hidden bg-gradient-to-r from-primary via-accent to-primary bg-[length:200%_auto] text-white px-8 py-4 rounded-2xl font-bold transition-all duration-500 cursor-pointer flex items-center justify-center gap-3 hover:scale-105 hover:shadow-[0_15px_30px_rgba(99,102,241,0.4)] hover:bg-[100%_0];
+  }
+  
+  .btn-secondary {
+    @apply bg-white/80 backdrop-blur-sm text-primary px-8 py-4 rounded-2xl font-bold shadow-[0_4px_15px_rgba(0,0,0,0.05)] hover:scale-105 transition-all duration-300 cursor-pointer border border-white/60 hover:bg-white hover:text-accent hover:border-accent/20;
+  }
+
+  .section-padding {
+    @apply w-full px-6 max-w-7xl mx-auto relative z-10;
+  }
+
+  .input-field {
+    @apply w-full bg-white/80 border border-white/60 rounded-2xl px-6 py-4 text-slate-800 focus:outline-none focus:ring-4 focus:ring-primary/10 focus:border-primary transition-all placeholder:text-slate-400 hover:border-primary/30 backdrop-blur-sm;
+  }
+
+  .nav-link {
+    @apply relative py-2 font-bold text-slate-500 hover:text-primary transition-all duration-300 cursor-pointer tracking-wide text-sm;
+  }
+
+  .nav-link::after {
+    content: "";
+    @apply absolute bottom-0 left-1/2 -translate-x-1/2 w-0 h-1 bg-gradient-to-r from-primary to-accent transition-all duration-300 rounded-full;
+  }
+
+  .nav-link:hover::after, .nav-link.active::after {
+    @apply w-full;
+  }
+
+  .nav-link.active {
+    @apply text-primary;
+  }
+
+  .gradient-text {
+    @apply text-transparent bg-clip-text bg-gradient-to-r from-primary via-accent to-secondary;
+  }
+
+  .floating-shape {
+    @apply absolute blur-[100px] rounded-full opacity-20 pointer-events-none -z-10 animate-float;
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background-color: #f1f5f9;
+}
+::-webkit-scrollbar-thumb {
+  background-color: #cbd5e1;
+  border-radius: 9999px;
+  border: 3px solid #f1f5f9;
+}
+::-webkit-scrollbar-thumb:hover {
+  background-color: #6366f1;
+}
+
+/* Staggered Animations */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
